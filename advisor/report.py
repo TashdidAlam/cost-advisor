@@ -1,49 +1,23 @@
-"""Write the plain text report with fixed sentences, without a model."""
+"""Write the plain text report. Findings and amounts always come from the rules."""
 
 from decimal import Decimal
 
 from advisor.costs import Change, Spending
+from advisor.explain import Explanation
 from advisor.prices import Prices, cents
 from advisor.rules import Finding, Result
+from advisor.sentences import SENTENCES
 
 TOP = 5
 
-# kind: (title, what to do, what to check first)
-SENTENCES = {
-    "unattached_volume": (
-        "Unattached disk",
-        "Delete the disk.",
-        "Do you still need the data? If so, take a snapshot first.",
-    ),
-    "old_volume_type": (
-        "Disk with the old type gp2",
-        "Change the type to gp3. The amount is the difference in price.",
-        "Does the disk need more speed than gp3 includes?",
-    ),
-    "unused_address": (
-        "Unused public IP address",
-        "Release the address.",
-        "Is the address written down in a DNS record or a firewall? You can't get it back.",
-    ),
-    "nat_gateway": (
-        "NAT gateway",
-        "Delete it. This project uses public subnets and gateway endpoints instead.",
-        "Does a private subnet still send traffic through it?",
-    ),
-    "load_balancer_left_on": (
-        "Load balancer left on",
-        "Destroy the layer it belongs to, not only the load balancer.",
-        "Is anybody working with it right now?",
-    ),
-    "logs_never_expire": (
-        "Logs that never expire",
-        "Set a retention time, for example 30 days.",
-        "Do you have to keep these logs for longer?",
-    ),
-}
 
-
-def write(spending: Spending, result: Result, prices: Prices) -> str:
+def write(
+    spending: Spending,
+    result: Result,
+    prices: Prices,
+    explanation: Explanation | None = None,
+) -> str:
+    content = explanation.content if explanation else None
     lines = [
         f"AWS cost report, {spending.first_day} to {spending.last_day}",
         "",
@@ -58,12 +32,21 @@ def write(spending: Spending, result: Result, prices: Prices) -> str:
         lines.append(f"Possible saving: {usd(result.total_usd)} per month")
     else:
         lines.append("Nothing found.")
-    for number, finding in enumerate(result.findings, start=1):
-        lines += _finding(number, finding)
+    if content:
+        lines += ["", f"Where to start: {_one_line(content['start_with'])}"]
+        for number, entry in enumerate(content["findings"], start=1):
+            lines += _finding(number, result.findings[entry["id"] - 1], entry)
+    else:
+        for number, finding in enumerate(result.findings, start=1):
+            lines += _finding(number, finding)
 
     lines += ["", "ABOUT THIS REPORT"]
     if result.skipped:
         lines.append(f"- Skipped because of the tag advisor=ignore: {result.skipped}")
+    if content:
+        lines.append("- An AI model wrote the explanations. Fixed rules found the waste.")
+    elif explanation:
+        lines.append(f"- Standard sentences, no AI text. Reason: {explanation.failure}.")
     lines += [
         f"- Resources were checked in {prices.region} only. The spending covers all regions.",
         "- Credits and refunds are left out of the spending.",
@@ -103,13 +86,20 @@ def _label(name: str) -> str:
     return name.removeprefix("Project$") or "no project tag"
 
 
-def _finding(number: int, finding: Finding) -> list[str]:
-    title, action, check_first = SENTENCES[finding.kind]
+def _finding(number: int, finding: Finding, entry: dict | None = None) -> list[str]:
+    sentences = SENTENCES[finding.kind]
     amount = "no amount" if finding.monthly_usd is None else f"{usd(finding.monthly_usd)} per month"
-    return [
+    lines = [
         "",
-        f"{number}. {title} {finding.resource}: {amount}",
+        f"{number}. {sentences.title} {finding.resource}: {amount}",
         f"   {finding.fact}",
-        f"   What to do: {action}",
-        f"   Check first: {check_first}",
     ]
+    if entry:
+        lines.append(f"   Why: {_one_line(entry['explanation'])}")
+    action = _one_line(entry["next_step"]) if entry else sentences.action
+    check_first = _one_line(entry["check_first"]) if entry else sentences.check_first
+    return [*lines, f"   What to do: {action}", f"   Check first: {check_first}"]
+
+
+def _one_line(text: str) -> str:
+    return " ".join(text.split())
