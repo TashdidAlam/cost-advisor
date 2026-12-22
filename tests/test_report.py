@@ -4,6 +4,7 @@ import pytest
 from conftest import SAMPLES
 
 from advisor import costs, report, rules
+from advisor.sentences import SENTENCES
 
 
 def write(snapshot: dict, prices) -> str:
@@ -61,5 +62,5 @@ def test_every_rule_has_sentences(empty, prices):
         "log_groups": [{"name": "/app", "retention_days": None}],
     }
 
-    assert {f.kind for f in rules.check(empty, prices).findings} == set(report.SENTENCES)
+    assert {f.kind for f in rules.check(empty, prices).findings} == set(SENTENCES)
     assert "6. " in write(empty, prices)

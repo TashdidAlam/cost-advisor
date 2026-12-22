@@ -4,16 +4,25 @@ Finds AWS resources that cost money without being used, and explains them in a w
 
 It checks the setup of [platform-infra](https://github.com/TashdidAlam/platform-infra) and [platform-app](https://github.com/TashdidAlam/platform-app).
 
-**Status:** in progress. The rules, the plain report and the pull request checks are done. Next: explanations written by Claude on Amazon Bedrock, then the weekly run in AWS Lambda.
+**Status:** in progress. The rules, the plain report and the pull request checks are done. The explanations by Claude on Amazon Bedrock are built and tested with hand-written answers, but not yet with the real model, because the AWS account is still waiting for access. After that comes the weekly run in AWS Lambda.
 
 ## How it works
 
 1. **Collect** the costs of the last 14 days and the resources that exist now. All calls are read-only.
 2. **Find** the waste with fixed rules in Python.
 3. **Calculate** the savings from a dated price file.
-4. **Write** the report.
+4. **Explain** the findings with Claude Haiku 5.5 on Amazon Bedrock. This step is optional.
+5. **Check** the model's text.
+6. **Write** the report.
 
-The planned model will only explain what the rules found. It gets no say in what counts as waste or what it costs.
+## Why the model can't invent savings
+
+- It never sees an amount, and its answer has no field for one. The program adds the amounts.
+- It must explain every finding exactly once, so it can't hide or add one.
+- Its text is rejected if it contains money, a number that is not in the finding, an unknown resource ID or log group, or a link.
+- After a rejected answer it gets one more attempt. If that fails too, or Bedrock can't be used, the report uses fixed sentences and says why.
+
+The check can't prove that a sentence is true. That is what the [test cases](evals/cases.py) are for.
 
 ## What it finds
 
@@ -45,6 +54,8 @@ uv run python -m advisor collect snapshot.json
 uv run python -m advisor report snapshot.json
 ```
 
+Add `--explain` to let the model explain the findings. This needs access to Claude Haiku 5.5 in Amazon Bedrock.
+
 A snapshot holds resource IDs and spending, so Git ignores `snapshot*.json`.
 
 ## Run the tests
@@ -53,7 +64,13 @@ A snapshot holds resource IDs and spending, so Git ignores `snapshot*.json`.
 uv run pytest
 ```
 
-They use saved cost data and [moto](https://docs.getmoto.org/), so they need no AWS account.
+They use saved cost data, hand-written model answers and [moto](https://docs.getmoto.org/), so they need no AWS account.
+
+To test the real model with 10 made-up accounts, log in to AWS and run:
+
+```sh
+uv run python -m evals
+```
 
 To update the prices from the AWS Price List, run `scripts/refresh_prices.py` with an AWS login:
 
