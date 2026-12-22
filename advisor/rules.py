@@ -32,9 +32,8 @@ def check(snapshot: dict, prices: Prices) -> Result:
     if snapshot["region"] != prices.region:
         raise ValueError(f"Prices are for {prices.region}, resources for {snapshot['region']}")
 
-    ignored = set(snapshot["ignored"])
     found = list(_find(snapshot, prices))
-    kept = [finding for key, finding in found if key not in ignored]
+    kept = [finding for _, finding in found]
     kept.sort(key=lambda f: (-(f.monthly_usd or 0), f.kind, f.resource))
     return Result(kept, skipped=len(found) - len(kept))
 
