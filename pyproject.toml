@@ -1,0 +1,32 @@
+[project]
+name = "cost-advisor"
+version = "0.1.0"
+description = "Finds wasted AWS resources and explains them in a weekly report"
+requires-python = ">=3.14"
+dependencies = [
+    "boto3>=1.45.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[dependency-groups]
+dev = [
+    "botocore[crt]>=1.45.6",
+    "moto[ec2,elbv2,logs,resourcegroupstaggingapi]>=5.2.7",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]

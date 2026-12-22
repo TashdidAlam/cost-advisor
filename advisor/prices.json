@@ -1,0 +1,12 @@
+{
+  "region": "us-east-1",
+  "as_of": "2026-12-22",
+  "usd": {
+    "ebs_gp2_gb_month": "0.1",
+    "ebs_gp3_gb_month": "0.08",
+    "idle_ipv4_hour": "0.005",
+    "nat_gateway_hour": "0.045",
+    "application_load_balancer_hour": "0.0225",
+    "network_load_balancer_hour": "0.0225"
+  }
+}

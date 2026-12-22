@@ -1,0 +1,44 @@
+AWS cost report, 2027-01-04 to 2027-01-10
+
+WHAT YOU SPENT
+Last 7 days: $0.42 ($0.43 less than the 7 days before)
+
+By service:
+- Amazon Elastic Load Balancing: $0.18 ($0.36 less than the 7 days before)
+- AWS Cost Explorer: $0.12 ($0.12 more than the 7 days before)
+- Amazon Elastic Container Service: $0.10 ($0.21 less than the 7 days before)
+- Amazon Virtual Private Cloud: $0.02 ($0.02 more than the 7 days before)
+- Amazon Simple Storage Service: less than $0.01 (about the same as the 7 days before)
+
+By region:
+- us-east-1: $0.42 ($0.43 less than the 7 days before)
+
+By project:
+- aws-ai-platform: $0.28 ($0.57 less than the 7 days before)
+- no project tag: $0.12 ($0.12 more than the 7 days before)
+- cost-advisor: $0.02 ($0.02 more than the 7 days before)
+
+WHAT YOU PAY FOR WITHOUT USING IT
+Possible saving: $5.65 per month
+
+1. Unused public IP address eipalloc-0aaaaaaaaaaaaaaaa: $3.65 per month
+   It is not connected to anything.
+   What to do: Release the address.
+   Check first: Is the address written down in a DNS record or a firewall? You can't get it back.
+
+2. Unattached disk vol-0aaaaaaaaaaaaaaaa: $2.00 per month
+   20 GB, type gp2.
+   What to do: Delete the disk.
+   Check first: Do you still need the data? If so, take a snapshot first.
+
+3. Logs that never expire /waste-lab/forgotten: no amount
+   Its logs are kept forever.
+   What to do: Set a retention time, for example 30 days.
+   Check first: Do you have to keep these logs for longer?
+
+ABOUT THIS REPORT
+- Skipped because of the tag advisor=ignore: 1
+- Resources were checked in us-east-1 only. The spending covers all regions.
+- Credits and refunds are left out of the spending.
+- Savings use list prices from 2026-12-22, for a full month.
+- Unused does not mean not needed. Check before you delete.

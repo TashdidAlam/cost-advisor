@@ -1,0 +1,37 @@
+{
+  "taken_at": "2027-01-11T03:00:00+00:00",
+  "region": "us-east-1",
+  "costs": {
+    "service": [
+      { "day": "2027-01-02", "name": "Amazon Elastic Load Balancing", "usd": "0.54" },
+      { "day": "2027-01-03", "name": "Amazon Elastic Container Service", "usd": "0.3125" },
+      { "day": "2027-01-06", "name": "Amazon Elastic Load Balancing", "usd": "0.18" },
+      { "day": "2027-01-06", "name": "Amazon Elastic Container Service", "usd": "0.1042" },
+      { "day": "2027-01-08", "name": "AWS Cost Explorer", "usd": "0.12" },
+      { "day": "2027-01-10", "name": "Amazon Virtual Private Cloud", "usd": "0.02" },
+      { "day": "2027-01-10", "name": "Amazon Simple Storage Service", "usd": "0.0000050356" }
+    ],
+    "region": [
+      { "day": "2027-01-02", "name": "us-east-1", "usd": "0.8525" },
+      { "day": "2027-01-06", "name": "us-east-1", "usd": "0.4242050356" }
+    ],
+    "project": [
+      { "day": "2027-01-02", "name": "Project$aws-ai-platform", "usd": "0.8525" },
+      { "day": "2027-01-06", "name": "Project$aws-ai-platform", "usd": "0.2842" },
+      { "day": "2027-01-08", "name": "Project$", "usd": "0.12" },
+      { "day": "2027-01-10", "name": "Project$cost-advisor", "usd": "0.0200050356" }
+    ]
+  },
+  "volumes": [
+    { "id": "vol-0aaaaaaaaaaaaaaaa", "type": "gp2", "size_gb": 20, "attached": false },
+    { "id": "vol-0bbbbbbbbbbbbbbbb", "type": "gp3", "size_gb": 1, "attached": false }
+  ],
+  "addresses": [{ "id": "eipalloc-0aaaaaaaaaaaaaaaa", "in_use": false }],
+  "nat_gateways": [],
+  "load_balancers": [],
+  "log_groups": [
+    { "name": "/waste-lab/forgotten", "retention_days": null },
+    { "name": "/waste-lab/with-retention", "retention_days": 7 }
+  ],
+  "ignored": ["volume/vol-0bbbbbbbbbbbbbbbb"]
+}
