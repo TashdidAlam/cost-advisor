@@ -1,7 +1,7 @@
 [project]
 name = "cost-advisor"
 version = "0.1.0"
-description = "Finds wasted AWS resources and explains them in a weekly report"
+description = "Finds wasted AWS resources and explains them in a report"
 requires-python = ">=3.14"
 dependencies = [
     "boto3>=1.45.6",

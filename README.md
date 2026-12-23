@@ -1,10 +1,10 @@
 # cost-advisor
 
-Finds AWS resources that cost money without being used, and explains them in a weekly report. It never changes anything in the account.
+Finds AWS resources that cost money without being used, and explains them in a report. It never changes anything in the account.
 
 It checks the setup of [platform-infra](https://github.com/TashdidAlam/platform-infra) and [platform-app](https://github.com/TashdidAlam/platform-app).
 
-**Status:** in progress. The rules, the plain report and the pull request checks are done. The explanations by Claude on Amazon Bedrock are built and tested with hand-written answers, but not yet with the real model, because the AWS account is still waiting for access. After that comes the weekly run in AWS Lambda.
+**Status:** finished as a command line tool. The rules and the report work on a real AWS account. The explanations by Claude on Amazon Bedrock are built and tested with hand-written answers, but have never run with the real model, because AWS did not approve Bedrock access for this account. The report uses its fixed sentences instead. A weekly run in AWS Lambda was planned and is not built.
 
 ## How it works
 
@@ -66,7 +66,7 @@ uv run pytest
 
 They use saved cost data, hand-written model answers and [moto](https://docs.getmoto.org/), so they need no AWS account.
 
-To test the real model with 10 made-up accounts, log in to AWS and run:
+There are also 10 made-up accounts to test the real model. They have not been run yet, because they need access to Claude Haiku 5.5 in Amazon Bedrock:
 
 ```sh
 uv run python -m evals
@@ -86,5 +86,7 @@ uv run python -m scripts.refresh_prices
 | Code scan | CodeQL | High or critical security alerts, or errors |
 | Secret scan | Gitleaks | Any secret in the Git history |
 | Dependency review | GitHub dependency review | A new dependency with a moderate or worse vulnerability |
+
+[Pull request 1](https://github.com/TashdidAlam/cost-advisor/pull/1) ignores the `advisor` tag on purpose. The unit tests stop it, and it was closed without merging.
 
 The merge rules are in [.github/rulesets/main.json](.github/rulesets/main.json). Actions are pinned to a commit SHA, and Dependabot proposes the updates.
