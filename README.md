@@ -16,7 +16,7 @@ flowchart LR
   C -. "rejected twice" .-> S
 ```
 
-Dashed = the optional AI step. A more detailed version, with the pull request checks, is in [docs/architecture.drawio](docs/architecture.drawio). Open the file in [draw.io](https://app.diagrams.net).
+Dashed = the optional AI step. More detailed versions, with the pull request checks, are in [docs/architecture-icons.drawio](docs/architecture-icons.drawio) (icons) and [docs/architecture.drawio](docs/architecture.drawio) (text boxes). Open the files in [draw.io](https://app.diagrams.net).
 
 1. **Collect** the costs of the last 14 days and the resources that exist now. All calls are read-only.
 2. **Find** the waste with fixed rules in Python.
