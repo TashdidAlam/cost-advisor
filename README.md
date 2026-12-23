@@ -8,6 +8,16 @@ It checks the setup of [platform-infra](https://github.com/TashdidAlam/platform-
 
 ## How it works
 
+```mermaid
+flowchart LR
+  A["AWS<br/>costs, resources"] --> F["Fixed rules<br/>find waste, calculate"] --> S["Standard<br/>sentences"] --> R["Report"]
+  F -.-> E["Claude explains<br/>never run live"] -.-> C["Text check"] -.-> R
+  E -. "call fails" .-> S
+  C -. "rejected twice" .-> S
+```
+
+Dashed = the optional AI step. A more detailed version, with the pull request checks, is in [docs/architecture.drawio](docs/architecture.drawio). Open the file in [draw.io](https://app.diagrams.net).
+
 1. **Collect** the costs of the last 14 days and the resources that exist now. All calls are read-only.
 2. **Find** the waste with fixed rules in Python.
 3. **Calculate** the savings from a dated price file.
